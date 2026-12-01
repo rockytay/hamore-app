@@ -20,7 +20,6 @@ import {
   addYears,
   PAYER_LABELS,
   PAYMENT_PLAN_LABELS,
-  PRIOR_LICENSE_LABELS,
   REFERRAL_LABELS,
   STUDENT_STATUS_LABELS,
   type StudentFile,
@@ -169,12 +168,6 @@ function FileForm({ student }: { student: Student }) {
               hint={expiryHint(draft.theoryPassedAt, validity?.theoryValidYears)}
             />
           )}
-          <FieldLabel>רישיון קודם</FieldLabel>
-          <ChoiceChips
-            options={optionsOf(PRIOR_LICENSE_LABELS)}
-            value={draft.priorLicense}
-            onChange={(priorLicense) => priorLicense && change({ priorLicense })}
-          />
           <TextField
             label="מגבלות מיוחדות"
             value={draft.specialRestrictions}

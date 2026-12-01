@@ -9,9 +9,7 @@ import { ThemedText } from '@/components/themed-text';
 import {
   formatAddress,
   formatAge,
-  LANGUAGE_LABELS,
   PAYMENT_PLAN_LABELS,
-  REMINDER_CHANNEL_LABELS,
 } from '@/hooks/student-file';
 import { useAuth } from '@/hooks/use-auth';
 import { useStudentPortal } from '@/hooks/use-student-portal';
@@ -44,13 +42,8 @@ export default function StudentProfileScreen() {
                       : 'לא הוזן'
                   }
                 />
-                <InfoRow label="שפה" value={LANGUAGE_LABELS[personal.language]} />
                 <InfoRow label="כתובת איסוף" value={defaultAddress ? formatAddress(defaultAddress) : 'לא הוזנה'} />
                 <InfoRow label="הורה" value={parent ? `${parent.name} · ${parent.phone}` : 'לא הוזן'} />
-                <InfoRow
-                  label="תזכורות"
-                  value={`${REMINDER_CHANNEL_LABELS[personal.reminderChannel]} · ${personal.reminderHoursBefore} שעות לפני`}
-                />
               </>
             )}
           </Card>

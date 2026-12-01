@@ -20,7 +20,6 @@ import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import {
   PAYER_LABELS,
   PAYMENT_PLAN_LABELS,
-  PRIOR_LICENSE_LABELS,
   REFERRAL_LABELS,
   type Payer,
   type PaymentPlan,
@@ -572,12 +571,6 @@ export default function AddStudentScreen() {
                   ))}
                 </View>
 
-                <Label>רישיון קודם</Label>
-                <ChoiceChips
-                  options={optionsOf(PRIOR_LICENSE_LABELS)}
-                  value={form.priorLicense}
-                  onChange={(value) => value && change('priorLicense', value)}
-                />
                 <TextField
                   label="מגבלות מיוחדות (לא חובה)"
                   value={form.specialRestrictions}

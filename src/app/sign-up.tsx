@@ -16,12 +16,9 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import {
   getAge,
-  LANGUAGE_LABELS,
   parseMinutes,
   parseTypedDate,
-  PRIOR_LICENSE_LABELS,
   REFERRAL_LABELS,
-  REMINDER_CHANNEL_LABELS,
   WEEKDAY_LABELS,
   type Language,
   type PriorLicense,
@@ -153,14 +150,6 @@ const YES_NO: { value: 'yes' | 'no'; label: string }[] = [
 ];
 
 const yesNo = (value: boolean | null) => (value === null ? null : value ? 'yes' : 'no');
-
-const REMINDER_TIMES = [
-  { value: 1, label: 'שעה לפני' },
-  { value: 2, label: 'שעתיים לפני' },
-  { value: 12, label: '12 שעות לפני' },
-  { value: 24, label: 'יום לפני' },
-  { value: 48, label: 'יומיים לפני' },
-];
 
 /** Sunday first, like WEEKDAY_LABELS. */
 const DAY_OPTIONS = WEEKDAY_LABELS.map((label, weekday) => ({ value: weekday, label }));
@@ -458,17 +447,7 @@ export default function SignUpScreen() {
                 </View>
               </View>
             )}
-            <View style={styles.group}>
-              <ThemedText type="small" themeColor="textSecondary">
-                שפה מועדפת
-              </ThemedText>
-              <ChoiceChips
-                options={optionsOf(LANGUAGE_LABELS)}
-                value={draft.language}
-                onChange={(language) => change({ language: language ?? 'he' })}
-                surface="backgroundElement"
-              />
-            </View>
+            {/* The app is Hebrew only for now; draft.language stays 'he'. */}
 
             <View style={styles.section}>
               <ThemedText type="smallBold">רישיון (תיק משרד התחבורה)</ThemedText>
@@ -544,15 +523,6 @@ export default function SignUpScreen() {
                   keyboardType="numbers-and-punctuation"
                 />
               )}
-              <ThemedText type="small" themeColor="textSecondary">
-                רישיון קודם
-              </ThemedText>
-              <ChoiceChips
-                options={optionsOf(PRIOR_LICENSE_LABELS)}
-                value={draft.priorLicense}
-                onChange={(priorLicense) => priorLicense && change({ priorLicense })}
-                surface="backgroundElement"
-              />
               <FormField
                 label="מגבלות מיוחדות (לא חובה)"
                 value={draft.specialRestrictions}
@@ -589,21 +559,7 @@ export default function SignUpScreen() {
                   />
                 </View>
               </View>
-              <ThemedText type="small" themeColor="textSecondary">
-                תזכורת לשיעור
-              </ThemedText>
-              <ChoiceChips
-                options={optionsOf(REMINDER_CHANNEL_LABELS)}
-                value={draft.reminderChannel}
-                onChange={(reminderChannel) => reminderChannel && change({ reminderChannel })}
-                surface="backgroundElement"
-              />
-              <ChoiceChips
-                options={REMINDER_TIMES}
-                value={draft.reminderHoursBefore}
-                onChange={(reminderHoursBefore) => reminderHoursBefore && change({ reminderHoursBefore })}
-                surface="backgroundElement"
-              />
+              {/* Lesson reminders are not sent yet, so there is nothing to choose. */}
             </View>
 
             <View style={styles.section}>

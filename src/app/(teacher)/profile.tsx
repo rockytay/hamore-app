@@ -245,14 +245,9 @@ function Profile({ user }: { user: CurrentUser }) {
               hint="אזהרה לפני קביעת שיעור לתלמיד שטרם שילם"
               value={user.settings.debtWarnings}
               onChange={(value) => setSetting('debtWarnings', value)}
-            />
-            <SwitchRow
-              label="תזכורת לפני שיעור"
-              hint="התראה למכשיר שעה לפני כל שיעור (בקרוב)"
-              value={user.settings.lessonReminders}
-              onChange={(value) => setSetting('lessonReminders', value)}
               last
             />
+            {/* Lesson reminders are not sent yet, so the switch is not offered. */}
           </Section>
 
           <Section title="חשבון">

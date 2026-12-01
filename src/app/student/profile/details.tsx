@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet } from 'react-native';
 
-import { ChoiceChips, DateField, FieldHint, FieldLabel, optionsOf, TextField } from '@/components/form-ui';
+import { DateField, FieldHint, TextField } from '@/components/form-ui';
 import { PersonalDetailsEditor } from '@/components/personal-details-editor';
 import { Button, Card, EmptyText, Section } from '@/components/student-ui';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import {
   getAge,
-  LANGUAGE_LABELS,
-  REMINDER_CHANNEL_LABELS,
   type StudentPersonal,
 } from '@/hooks/student-file';
 import { updateMyProfile, type ProfileChanges } from '@/hooks/student-personal';
@@ -18,9 +16,7 @@ import { useStudentPortal } from '@/hooks/use-student-portal';
 import { isValidIsraeliId } from '@/hooks/use-students';
 import { showMessage } from '@/utils/dialogs';
 
-const REMINDER_HOURS = [1, 2, 3, 12, 24, 48];
-
-/** The student edits their own details: birth date, language, reminders, addresses, contacts, availability. */
+/** The student edits their own details: birth date, ID number, addresses, contacts, availability. */
 export default function StudentDetailsScreen() {
   const { personal, loading, reload } = useStudentPortal();
 
@@ -92,25 +88,7 @@ function BasicDetails({ personal, onSaved }: { personal: StudentPersonal; onSave
           keyboardType="number-pad"
           hint="נדרש לרישום לטסט. גלוי רק לך ולמורה שלך."
         />
-        <FieldLabel>שפה מועדפת</FieldLabel>
-        <ChoiceChips
-          options={optionsOf(LANGUAGE_LABELS)}
-          value={draft.language}
-          onChange={(language) => language && change({ language })}
-        />
-        <FieldLabel>איך לקבל תזכורות</FieldLabel>
-        <ChoiceChips
-          options={optionsOf(REMINDER_CHANNEL_LABELS)}
-          value={draft.reminderChannel}
-          onChange={(reminderChannel) => reminderChannel && change({ reminderChannel })}
-        />
-        <FieldLabel>כמה זמן לפני השיעור</FieldLabel>
-        <ChoiceChips
-          options={REMINDER_HOURS.map((hours) => ({ value: hours, label: hours === 1 ? 'שעה' : `${hours} שעות` }))}
-          value={draft.reminderHoursBefore}
-          onChange={(reminderHoursBefore) => reminderHoursBefore && change({ reminderHoursBefore })}
-        />
-        <FieldHint>שליחת התזכורות עצמה תתווסף בהמשך.</FieldHint>
+        {/* Language (Hebrew only for now) and lesson reminders (not sent yet) are not offered. */}
         {error && <FieldHint danger>{error}</FieldHint>}
         <Button label="שמירה" onPress={save} busy={busy} />
       </Card>

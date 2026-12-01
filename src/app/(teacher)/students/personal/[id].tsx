@@ -4,12 +4,7 @@ import { InfoRow } from '@/components/form-ui';
 import { PersonalDetailsEditor } from '@/components/personal-details-editor';
 import { Card, EmptyText, Section } from '@/components/student-ui';
 import { TeacherFileScreen } from '@/components/teacher-file-screen';
-import {
-  formatAge,
-  getEligibility,
-  LANGUAGE_LABELS,
-  REMINDER_CHANNEL_LABELS,
-} from '@/hooks/student-file';
+import { formatAge, getEligibility } from '@/hooks/student-file';
 import { useStudentFileActions, type Student } from '@/hooks/use-students';
 import { formatDate } from '@/utils/dates';
 
@@ -40,11 +35,6 @@ function Personal({ student }: { student: Student }) {
           <InfoRow
             label="תאריך לידה"
             value={personal.birthDate ? `${formatDate(personal.birthDate)} (גיל ${formatAge(personal.birthDate)})` : ''}
-          />
-          <InfoRow label="שפה מועדפת" value={LANGUAGE_LABELS[personal.language]} />
-          <InfoRow
-            label="תזכורות"
-            value={`${REMINDER_CHANNEL_LABELS[personal.reminderChannel]} · ${personal.reminderHoursBefore} שעות לפני`}
           />
         </Card>
         <EmptyText>את הפרטים האלה התלמיד/ה מעדכן/ת בעצמו/ה באפליקציה.</EmptyText>
